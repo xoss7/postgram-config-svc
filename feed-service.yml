@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: feed-service
+  kafka:
+    consumer:
+      group-id: feed-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "sn.edu.ept.postgram.shared.events"
+        spring.json.use.type.headers: true
+
+server:
+  port: 8084
+
+feed:
+  max-size: 500
+  default-page-size: 20
+  backfill-limit: 20

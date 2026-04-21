@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: media-service
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+server:
+  port: 8087
+
+app:
+  minio:
+    buckets:
+      avatars: avatars
+      posts: posts

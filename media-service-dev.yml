@@ -1,0 +1,34 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8081
+  datasource:
+    url: jdbc:postgresql://localhost:5432/media_db
+    username: social_user
+    password: changeme_postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+app:
+  minio:
+    endpoint: http://localhost:9000
+    access-key: minioadmin
+    secret-key: changeme_minio
+  file-size:
+    avatar: 5242880 # 5MB
+    media: 52428800 # 50MB
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+logging:
+  level:
+    root: INFO
+    sn.edu.ept.postgram: DEBUG

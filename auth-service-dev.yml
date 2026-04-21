@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/oidc
+    username: social_user
+    password: changeme_postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  kafka:
+    producer:
+      bootstrap-servers: localhost:9092
+
+logging:
+  level:
+    root: INFO
+    sn.edu.ept.postgram: DEBUG
+    org.springframework.security: TRACE
+    org.springframework.authorization: DEBUG
+
+app:
+  oauth2:
+    redirect-uri:
+      web: http://localhost:4200/oauth/callback
+      mobile: socialapp://callback
+  security:
+    admin:
+      username: admin
+      password: admin
+      email: admin@example.com

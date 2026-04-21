@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: auth-service
+  kafka:
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      retries: 3
+      acks: all
+      properties:
+        enable.idempotence: true
+        spring.json.add.type.headers: true
+  jpa:
+    show-sql: false
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:sql/oauth2-schema.sql
+
+server:
+  port: 8081
+
+app:
+  oauth2:
+    redirect-uri:
+      web: ${APP_OAUTH2_REDIRECT_WEB}
+      mobile: ${APP_OAUTH2_REDIRECT_MOBILE}
+  security:
+    admin:
+      username: ${APP_ADMIN_USERNAME}
+      password: ${APP_ADMIN_PASSWORD}
+      email: ${APP_ADMIN_EMAIL}

@@ -1,0 +1,7 @@
+eureka:
+  instance:
+    hostname: ${EUREKA_HOSTNAME}
+
+logging:
+  level:
+    root: WARN

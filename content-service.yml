@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: content-service
+  kafka:
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: true
+
+server:
+  port: 8082
+
+media:
+  path: /api/v1/media
